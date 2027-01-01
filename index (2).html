@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1230">
+<title>پنل گروه</title>
+<style>
+:root{--bg:#080e24;--card:#101a3a;--card2:#0c1430;--line:#24336a;--text:#f4f1e8;--dim:#9ba6cc;
+--gold:#e9b949;--gold2:#fbe29a;--blue:#3f7cf4;--red:#c9304c;--jade:#14a37f}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(120% 60% at 100% 0,#1b2a66 0,transparent 60%),radial-gradient(90% 50% at 0 30%,#3a1030 0,transparent 60%),radial-gradient(100% 50% at 50% 100%,#06392f 0,transparent 65%),var(--bg);background-attachment:fixed;color:var(--text);font-family:Vazirmatn,system-ui,sans-serif;font-size:14px;line-height:1.7;padding:12px 12px 150px;min-height:100vh}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled,input:disabled,textarea:disabled{opacity:.45;cursor:default}
+header{position:relative;border-radius:24px;padding:1.5px;background:linear-gradient(135deg,var(--gold2),var(--blue) 35%,var(--red) 65%,var(--jade))}
+.hero{border-radius:23px;background:linear-gradient(160deg,#16224d,#0b1330);padding:16px;display:flex;align-items:center;gap:14px}
+.ring{--p:0;width:74px;height:74px;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--gold) calc(var(--p)*.5%),var(--jade) calc(var(--p)*1%),#223064 0)}
+.ring b{width:60px;height:60px;border-radius:50%;background:#0d1738;display:grid;place-items:center;color:var(--gold2);font-size:17px}
+h1{font-size:21px;background:linear-gradient(90deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--dim);overflow-wrap:anywhere;font-size:13px}
+.chip{display:inline-block;border:1px solid var(--gold);color:var(--gold2);border-radius:20px;padding:0 10px;font-size:12px;margin-top:4px}
+h2{font-size:14px;color:var(--gold2);margin:18px 4px 8px;display:flex;align-items:center;gap:8px}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(to left,var(--gold),transparent);opacity:.5}
+.card{background:linear-gradient(165deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:9px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.row>div:first-child{min-width:0;overflow-wrap:anywhere}
+small{display:block;color:var(--dim);font-size:11.5px}
+.list .card.on{border-color:var(--jade);box-shadow:inset -4px 0 0 var(--jade)}
+.switch{width:52px;height:30px;border-radius:30px;border:1px solid var(--line);background:#1b2650;position:relative;flex:none}
+.switch::after{content:"";position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:#cfd6f5;transition:transform .18s}
+.switch[aria-checked=true]{background:linear-gradient(135deg,var(--jade),var(--blue));border-color:var(--gold)}
+.switch[aria-checked=true]::after{transform:translateX(-22px);background:var(--gold2)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:9px}
+.stat,.tile{border:1px solid var(--line);border-radius:18px;padding:12px;background:var(--card);text-align:center}
+.stat b{display:block;font-size:22px}
+.stat:nth-child(4n+1){border-top:3px solid var(--gold)}.stat:nth-child(4n+2){border-top:3px solid var(--blue)}
+.stat:nth-child(4n+3){border-top:3px solid var(--red)}.stat:nth-child(4n){border-top:3px solid var(--jade)}
+.tile{font-size:13px}.tile span{display:block;font-size:24px}
+.tile[aria-pressed=true]{background:linear-gradient(145deg,#0f6b57,#17407f);border-color:var(--gold)}
+.btn{border:1px solid var(--line);background:#17224a;border-radius:12px;padding:7px 13px;font-size:13px;white-space:nowrap}
+.btn.gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#2a1c00;border:0;font-weight:700}
+.btn.red{background:linear-gradient(135deg,#a51f3c,var(--red));border:0}
+.btn.jade{background:linear-gradient(135deg,#0e7c61,var(--jade));border:0}
+.btn.blue{background:linear-gradient(135deg,#2a58c4,var(--blue));border:0}
+.wide{width:100%;margin-top:8px;padding:10px}
+.bar{display:flex;gap:7px;overflow-x:auto;margin-bottom:9px;padding-bottom:2px}
+.bar .btn{flex:1}
+.bar .btn[aria-selected=true]{border-color:var(--gold);color:var(--gold2);background:#243266}
+input,textarea{width:100%;background:#0a1129;border:1px solid var(--line);border-radius:12px;padding:10px 12px;outline:none}
+input:focus,textarea:focus{border-color:var(--gold)}
+textarea{min-height:92px;resize:vertical}
+.form>*+*{margin-top:8px}
+.step{display:flex;align-items:center;gap:8px;flex:none}
+.step button{width:34px;height:34px;border-radius:11px;border:1px solid var(--line);background:#17224a;font-size:18px}
+.step span{min-width:70px;text-align:center;color:var(--gold2)}
+.gone{opacity:.5;text-decoration:line-through}
+.new{border-style:dashed;border-color:var(--gold)}
+.warn{border-color:var(--red);background:#3a1025}
+.empty{text-align:center;color:var(--dim);padding:14px}
+.meter{height:6px;border-radius:6px;background:#1b2650;overflow:hidden;margin-top:4px}
+.meter i{display:block;height:100%;background:linear-gradient(to left,var(--gold),var(--red))}
+#save{position:fixed;left:12px;right:12px;bottom:calc(74px + env(safe-area-inset-bottom));border:0;border-radius:16px;padding:13px;font-weight:700;background:linear-gradient(90deg,var(--gold2),var(--gold));color:#2a1c00;box-shadow:0 10px 30px -8px #000}
+#save[hidden]{display:none}
+#toast{position:fixed;left:16px;right:16px;top:12px;background:#3a1025;border:1px solid var(--red);border-radius:14px;padding:10px;text-align:center;z-index:5}
+#toast[hidden]{display:none}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#0a1130f2;border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;background:none;border:0;border-radius:14px;color:var(--dim);font-size:11.5px;padding:5px 0}
+nav button span{display:block;font-size:20px}
+nav button[aria-selected=true]{color:var(--gold2);background:linear-gradient(180deg,#1d2a5c,#112047);box-shadow:inset 0 2px 0 var(--gold)}
+</style>
+</head>
+<body>
+<header><div class="hero"><div class="ring" id="ring"><b id="pct">۰٪</b></div><div><h1>پنل گروه</h1><p id="title"></p><span class="chip" id="role">APEX</span></div></div></header>
+<main id="page"></main>
+<div id="toast" hidden></div>
+<button id="save" hidden></button>
+<nav id="nav"></nav>
+<script>
+"use strict";
+const LOCKS = [["anti_link","ضد لینک","base"],["anti_forward","ضد فوروارد","base"],["anti_flood","ضد رگبار","base"],["newbie","محدودیت تازه‌وارد","base"],["anti_raid","ضد حمله","base"],["captcha","کپچای ورود","base"],["x_all","قفل کل گروه","base"],["lock_photo","عکس","media"],["lock_video","ویدیو","media"],["lock_gif","گیف","media"],["lock_sticker","استیکر","media"],["lock_voice","ویس","media"],["lock_document","فایل","media"],["x_audio","آهنگ","media"],["x_videonote","ویدیو مسیج","media"],["x_story","استوری","media"],["x_spoiler","اسپویلر","media"],["x_contact","مخاطب","content"],["x_location","موقعیت مکانی","content"],["x_poll","نظرسنجی","content"],["x_mention","منشن","content"],["x_hashtag","هشتگ","content"],["x_phone","شماره تلفن","content"],["x_english","انگلیسی","content"],["x_swear","فحش","content"],["x_long","متن طولانی","content"],["x_emoji","پیام فقط ایموجی","content"],["x_premium","ایموجی پرمیوم","content"],["x_command","دستورات","special"],["x_inline","ربات درون‌خطی","special"],["x_buttons","پیام دکمه‌دار","special"],["x_game","بازی تلگرامی","special"],["x_extreply","ریپلای از چت دیگر","special"],["x_channel","پیام با هویت کانال","special"],["x_edit","ویرایش پیام","special"],["x_bots","افزودن ربات","special"],["x_service","پیام ورود و خروج","special"]];
+const CATS = [["base","🛡 اصلی"],["media","🖼 رسانه"],["content","📝 متن و محتوا"],["special","⚙️ ویژه"]];
+const FA = n => Number(n).toLocaleString("fa-IR");
+const $ = id => document.getElementById(id);
+
+/* Telegram bridge: same events as telegram-web-app.js, without loading anything. */
+function post(type, data){
+  const body = data === undefined ? "" : JSON.stringify(data);
+  try{
+    if(window.TelegramWebviewProxy) window.TelegramWebviewProxy.postEvent(type, body);
+    else if(window.external && "notify" in window.external) window.external.notify(JSON.stringify({eventType:type,eventData:data}));
+    else if(window.parent !== window) window.parent.postMessage(JSON.stringify({eventType:type,eventData:data}), "https://web.telegram.org");
+  }catch(e){}
+}
+const buzz = () => post("web_app_trigger_haptic_feedback", {type:"selection_change"});
+
+function param(name){
+  const found = (location.hash + "&" + location.search).match(new RegExp("[#&?]" + name + "=([A-Za-z0-9_-]+)"));
+  if(!found) return null;
+  const raw = found[1].replace(/-/g,"+").replace(/_/g,"/");
+  return Uint8Array.from(atob(raw), c => c.charCodeAt(0));
+}
+let core = null;
+try{ core = JSON.parse(new TextDecoder().decode(param("d"))); if(!core.v) core = null; }catch(e){ core = null; }
+let X = {};            // lists, filled after the first paint
+let loading = false;
+const start = core ? core.v : {};
+const now = {...start};
+const R = core ? core.r : {i:0,m:0,o:0};
+let ops = [];
+const drafts = {};
+let tab = "home", cat = "base", query = "", armed = false;
+
+const changed = () => Object.fromEntries(Object.entries(now).filter(([k,v]) => start[k] !== v));
+const count = () => Object.keys(changed()).length + ops.length;
+
+function el(tag, props, ...kids){
+  const node = document.createElement(tag);
+  for(const [k,v] of Object.entries(props || {})){
+    if(k.startsWith("aria-") || k === "role" || k === "dir") node.setAttribute(k, v); else node[k] = v;
+  }
+  node.append(...kids.filter(k => k !== null && k !== undefined && k !== false));
+  return node;
+}
+const btn = (text, onclick, cls, off) => el("button", {type:"button", className:"btn " + (cls||""), textContent:text, onclick:() => { buzz(); onclick(); }, disabled:!!off});
+const h = text => el("h2", {textContent:text});
+const card = (...kids) => el("div", {className:"card"}, ...kids);
+const empty = text => el("div", {className:"empty", textContent:text});
+const line = (title, sub, ...side) => el("div", {className:"card row"},
+  el("div", {}, el("div", {textContent:title}), sub ? el("small", {textContent:sub}) : null), ...side);
+function toast(text){ $("toast").textContent = text; $("toast").hidden = false; setTimeout(() => $("toast").hidden = true, 3000); }
+
+function flip(key){ now[key] = now[key] ? 0 : 1; buzz(); draw(); }
+function toggle(key, label, hint, right){
+  const sw = el("button", {type:"button", className:"switch", role:"switch", "aria-checked":String(!!now[key]), "aria-label":label, disabled:!(right === undefined ? R.i : right), onclick:() => flip(key)});
+  return el("div", {className:"card row" + (now[key] ? " on" : "")},
+    el("div", {}, el("div", {textContent:label}), el("small", {textContent:hint || (now[key] ? "فعال" : "خاموش")})), sw);
+}
+function stepper(key, label, values, show, right){
+  const list = values.includes(now[key]) ? values : [...values, now[key]].sort((a,b) => a - b);
+  const move = by => { const i = list.indexOf(now[key]); now[key] = list[(i + by + list.length) % list.length]; buzz(); draw(); };
+  const off = !(right === undefined ? R.i : right);
+  return line(label, "", el("div", {className:"step"},
+    el("button", {type:"button", textContent:"−", "aria-label":"کم", disabled:off, onclick:() => move(-1)}),
+    el("span", {textContent:show(now[key])}),
+    el("button", {type:"button", textContent:"+", "aria-label":"زیاد", disabled:off, onclick:() => move(1)})));
+}
+function choice(key, options, right){
+  return el("div", {className:"bar"}, ...options.map(([value, label]) => {
+    const b = btn(label, () => { now[key] = value; draw(); }, "", !right);
+    b.setAttribute("aria-selected", String(now[key] === value)); return b; }));
+}
+
+/* ----- queued list changes ----- */
+const find = (name, ...args) => ops.findIndex(o => o[0] === name && args.every((a,i) => o[i+1] === a));
+function drop(i){ ops.splice(i, 1); draw(); }
+function queue(op){ ops.push(op); draw(); }
+function removable(name, id, title, sub, label){
+  const i = find(name, id);
+  const row = line(title, i < 0 ? sub : "بعد از ذخیره حذف می‌شود",
+    i < 0 ? btn(label || "حذف", () => queue([name, id]), "red") : btn("برگردان", () => drop(i)));
+  if(i >= 0) row.classList.add("gone");
+  return row;
+}
+function pending(name, render){
+  return ops.map((o,i) => [o,i]).filter(([o]) => o[0] === name).map(([o,i]) => {
+    const row = line(render(o), "تازه؛ بعد از ذخیره ثبت می‌شود", btn("✖", () => drop(i)));
+    row.classList.add("new"); return row; });
+}
+function field(id, placeholder, big, max){
+  return el(big ? "textarea" : "input", {placeholder, value:drafts[id] || "", maxLength:max, dir:"auto", oninput:e => drafts[id] = e.target.value});
+}
+function adder(fields, label, build){
+  return card(el("div", {className:"form"}, ...fields.map(f => field(...f)),
+    btn(label, () => {
+      const op = build(...fields.map(f => (drafts[f[0]] || "").trim()));
+      if(!op) return;
+      fields.forEach(f => delete drafts[f[0]]); queue(op);
+    }, "jade wide")));
+}
+function textSetting(name, key, title, hint){
+  if(X[key] === undefined) return [h(title), card(empty(loading ? "در حال بارگذاری…" : "متن فعلی اینجا جا نشد؛ با دستور متنی تغییرش دهید."))];
+  const i = find(name);
+  const area = el("textarea", {value:i < 0 ? X[key] : ops[i][1], placeholder:hint, maxLength:1800, dir:"auto", oninput:e => {
+    const at = find(name), value = e.target.value;
+    if(at >= 0) ops.splice(at, 1);
+    if(value !== X[key]) ops.push([name, value]);
+    saveBar();
+  }});
+  return [h(title), card(area, el("small", {textContent:hint}))];
+}
+
+/* ----- pages ----- */
+const PROTECT = ["anti_link","anti_forward","anti_flood","captcha","anti_raid","newbie","x_swear"];
+function preset(keys, value){ keys.forEach(k => { if(k in now) now[k] = value; }); buzz(); draw(); }
+function tile(key, icon, label){
+  return el("button", {type:"button", className:"tile", "aria-pressed":String(!!now[key]), disabled:!R.i, onclick:() => flip(key)},
+    el("span", {textContent:icon}), label);
+}
+function home(){
+  const out = [];
+  if(X.bot) out.push(el("div", {className:"card warn", textContent:X.bot}));
+  const td = X.td || [], st = X.st || [];
+  const stat = (v, label) => el("div", {className:"stat"}, el("b", {textContent:v === undefined ? "—" : FA(v)}), el("small", {textContent:label}));
+  out.push(h("📊 امروز"), el("div", {className:"grid"},
+    stat(X.count, "اعضای گروه"), stat(td[0], "پیام امروز"), stat(td[1], "حذف خودکار"), stat(td[2], "ورود امروز"),
+    stat(td[3], "خروج امروز"), stat(st[1], "کل پیام‌ها")));
+  out.push(h("⚡️ دکمه‌های سریع"), el("div", {className:"grid"},
+    tile("x_all","⛔️","قفل کل گروه"), tile("night","🌙","قفل شبانه"), tile("anti_raid","🛡","ضد حمله"), tile("captcha","🤖","کپچای ورود")));
+  out.push(el("div", {className:"bar"}, btn("🔐 حالت امن", () => preset(PROTECT, 1), "jade", !R.i),
+    btn("🔓 حالت آزاد", () => preset([...PROTECT, "x_all", "night"], 0), "blue", !R.i)));
+  if(st[2] && st[2].length){
+    const most = st[2][0][1] || 1;
+    out.push(h("🏆 فعال‌ترین‌ها"), card(...st[2].map(([name, n], i) => {
+      const bar = el("div", {className:"meter"}, el("i", {})); bar.firstChild.style.width = (n / most * 100) + "%";
+      return el("div", {}, el("div", {className:"row"}, el("div", {textContent:FA(i+1) + ". " + name}), el("small", {textContent:FA(n)})), bar);
+    })));
+  }
+  if(X.lg && X.lg.length) out.push(h("🧾 فعالیت‌های اخیر"), card(...X.lg.map(([when, what]) =>
+    el("div", {className:"row"}, el("div", {textContent:what}), el("small", {textContent:when, dir:"ltr"})))));
+  return out;
+}
+const SOCIAL = ["welcome_on","autoreply","banter","games","daily_report","filter_warn","night"];
+function lockList(){
+  const q = query.trim();
+  const shown = LOCKS.filter(([k, label, group]) => q ? label.includes(q) : group === cat);
+  return shown.length ? shown.map(([k, label]) => toggle(k, label, now[k] ? "🔒 قفل / فعال" : "🔓 آزاد")) : [empty("چیزی پیدا نشد")];
+}
+function locksPage(){
+  const list = el("div", {className:"list"}, ...lockList());
+  const search = el("input", {type:"search", placeholder:"🔎 جستجوی قفل…", value:query, oninput:e => { query = e.target.value; list.replaceChildren(...lockList()); }});
+  const tabs = el("div", {className:"bar"}, ...CATS.map(([id, title]) => {
+    const b = btn(title, () => { cat = id; query = ""; draw(); }); b.setAttribute("aria-selected", String(id === cat && !query)); return b; }));
+  const keys = LOCKS.filter(l => l[2] === cat && l[0] !== "x_all").map(l => l[0]);
+  return [el("div", {style:"margin-top:12px"}, search), el("div", {style:"height:9px"}), tabs,
+    el("div", {className:"bar"}, btn("🔒 قفل همهٔ این بخش", () => preset(keys, 1), "red", !R.i), btn("🔓 آزاد کردن", () => preset(keys, 0), "jade", !R.i)), list];
+}
+const need = (list, text) => list === undefined ? empty(loading ? "در حال بارگذاری…" : "این فهرست در دسترس نیست.") : list.length ? null : empty(text);
+function members(){
+  const out = [];
+  if(R.m){
+    out.push(h("🚷 بن و سکوت‌شده‌ها"), need(X.sn, "کسی محدود نیست 🌿"));
+    (X.sn || []).forEach(([uid, kind, name]) => {
+      const i = find("lift", kind, uid);
+      const row = line(name, i < 0 ? (kind === "ban" ? "⛔️ بن شده" : "🔇 سکوت") : "بعد از ذخیره لغو می‌شود",
+        i < 0 ? btn(kind === "ban" ? "رفع بن" : "رفع سکوت", () => queue(["lift", kind, uid]), "jade") : btn("برگردان", () => drop(i)));
+      out.push(row);
+    });
+    out.push(h("⚠️ اخطارها"), need(X.wr, "کسی اخطار ندارد."));
+    (X.wr || []).forEach(([uid, n, name]) => {
+      const i = find("unwarn", uid);
+      out.push(line(name, i < 0 ? FA(n) + " اخطار" : "بعد از ذخیره پاک می‌شود",
+        i < 0 ? btn("پاک کردن", () => queue(["unwarn", uid]), "jade") : btn("برگردان", () => drop(i))));
+    });
+  }
+  out.push(h("👮 ادمین‌ها"), need(X.ad, "—"));
+  (X.ad || []).forEach(([uid, name, creator, bot]) => {
+    const i = find("demote", uid);
+    const side = R.o && !creator && !bot ? (i < 0 ? btn("برکناری", () => queue(["demote", uid]), "red") : btn("برگردان", () => drop(i))) : null;
+    out.push(line((creator ? "👑 " : bot ? "🤖 " : "🛡 ") + name, i >= 0 ? "بعد از ذخیره برکنار می‌شود" : creator ? "مالک گروه" : "ادمین", side));
+  });
+  if(R.o){
+    out.push(h("➕ ادمین جدید از اعضای فعال"), need(X.mm, "هنوز عضو فعالی ثبت نشده."));
+    (X.mm || []).forEach(([uid, name, n]) => {
+      const i = find("promote", uid);
+      out.push(line(name, i < 0 ? FA(n) + " پیام" : "بعد از ذخیره ادمین می‌شود",
+        i < 0 ? btn("ادمین کن", () => queue(["promote", uid]), "blue") : btn("برگردان", () => drop(i))));
+    });
+  }
+  out.push(card(el("small", {textContent:"بن، سکوت و اخطار: در گروه روی پیام کاربر ریپلای کنید و بنویسید «بن»، «سکوت 2h» یا «اخطار»."})));
+  return out;
+}
+function content(){
+  if(!R.i) return [card(empty("برای این بخش دسترسی «تغییر اطلاعات گروه» لازم است."))];
+  const out = [h("👋 خوشامدگویی"), toggle("welcome_on", "پیام خوشامد"),
+    ...textSetting("welcome", "w", "✏️ متن خوشامد", "{name} و {group} جایگزین می‌شوند. خالی = متن پیش‌فرض."),
+    ...textSetting("rules", "rl", "📜 قوانین گروه", "عضوها با «قوانین» یا /rules می‌بینند.")];
+  out.push(h("🚫 کلمات ممنوع"), need(X.bw, "کلمه‌ای ثبت نشده."),
+    ...(X.bw || []).map(([id, word]) => removable("wdel", id, word)), ...pending("wadd", o => o[1]),
+    adder([["word", "کلمهٔ تازه", false, 40]], "➕ افزودن کلمه", w => w.length >= 2 ? ["wadd", w] : (toast("کلمه کوتاه است"), null)));
+  out.push(h("🧠 آموزش پاسخ به ربات"), need(X.f, "هنوز چیزی یاد نگرفته."),
+    ...(X.f || []).map(([id, q, a]) => removable("fdel", id, q, a)), ...pending("fadd", o => o[1] + " ← " + o[2]));
+  if(X.un && X.un.length) out.push(card(el("small", {textContent:"سؤال‌های بی‌جواب (بزنید تا جواب بدهید):"}),
+    el("div", {className:"bar"}, ...X.un.map(q => btn(q, () => { drafts.q = q; draw(); })))));
+  out.push(adder([["q", "سؤال", false, 200], ["a", "جواب", true, 900]], "➕ یاد بده", (q, a) => q && a ? ["fadd", q, a] : (toast("سؤال و جواب را بنویسید"), null)));
+  out.push(h("🗒 یادداشت‌ها"), need(X.n, "یادداشتی نیست."),
+    ...(X.n || []).map(([id, name, text]) => removable("ndel", id, "#" + name, text)), ...pending("nadd", o => "#" + o[1]),
+    adder([["note", "نام (یک کلمه)", false, 40], ["body", "متن یادداشت", true, 1500]], "➕ ذخیرهٔ یادداشت",
+      (name, body) => name && body && !/\s/.test(name) ? ["nadd", name, body] : (toast("نام یک‌کلمه‌ای و متن لازم است"), null)));
+  out.push(h("⏰ پیام زمان‌بندی‌شده (هر روز)"), need(X.s, "زمان‌بندی‌ای نیست."),
+    ...(X.s || []).map(([id, clock, text]) => removable("sdel", id, "🕒 " + clock, text)), ...pending("sadd", o => "🕒 " + o[1] + " — " + o[2]),
+    adder([["clock", "ساعت مثل 09:30", false, 5], ["msg", "متن پیام", true, 1500]], "➕ زمان‌بندی", (clock, msg) => {
+      const m = clock.replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)).match(/^(\d{1,2}):(\d{2})$/);
+      return m && +m[1] < 24 && +m[2] < 60 && msg ? ["sadd", m[1].padStart(2,"0") + ":" + m[2], msg] : (toast("ساعت و متن را درست بنویسید"), null);
+    }));
+  return out;
+}
+function channelBox(name, title, current, hint){
+  const i = find(name);
+  return card(el("div", {textContent:title}), el("small", {textContent:current}),
+    el("div", {className:"form"}, field(name, "@channel", false, 60),
+      el("div", {className:"bar"},
+        btn("اتصال", () => { const v = (drafts[name] || "").trim(); if(!v) return toast("آدرس کانال را بنویسید"); if(i >= 0) ops.splice(i,1); queue([name, v]); }, "blue"),
+        btn("قطع کردن", () => { if(i >= 0) ops.splice(i,1); queue([name, ""]); }, "red"))),
+    i >= 0 ? el("small", {textContent:"بعد از ذخیره: " + (ops[i][1] || "قطع می‌شود")}) : el("small", {textContent:hint}));
+}
+function settingsPage(){
+  const both = R.i && R.m;
+  const out = [h("💬 رفتار ربات"), el("div", {className:"list"},
+    toggle("autoreply", "پاسخ خودکار"), toggle("banter", "شوخی و کل‌کل 😂"), toggle("games", "بازی‌ها 🎮"),
+    toggle("daily_report", "گزارش شبانه برای مالک", "مالک باید ربات را استارت کرده باشد"))];
+  out.push(h("⚖️ مجازات"), stepper("warn_limit", "حد اخطار", [1,2,3,4,5,6,7,8,9,10], v => FA(v) + " اخطار"),
+    choice("warn_action", [["mute","🔇 سکوت"],["kick","🚪 اخراج"],["ban","⛔️ بن"]], both),
+    stepper("mute_hours", "مدت سکوت", [1,6,24,72,168], v => FA(v) + " ساعت", both),
+    el("div", {className:"list"}, toggle("filter_warn", "اخطار خودکار برای تخلف")));
+  const hours = [...Array(24).keys()];
+  out.push(h("🌙 قفل شبانه (ساعت تهران)"), el("div", {className:"list"}, toggle("night", "قفل شبانه")),
+    stepper("night_start", "شروع", hours, v => "ساعت " + FA(v)), stepper("night_end", "پایان", hours, v => "ساعت " + FA(v)));
+  out.push(h("✨ امکانات"), stepper("autoclean", "پاک شدن پیام‌های ربات", [0,30,60,300], v => v ? FA(v) + " ثانیه" : "خاموش"),
+    stepper("force_add", "اضافه کردن اجباری", [0,1,3,5,10], v => v ? FA(v) + " نفر" : "خاموش"));
+  out.push(h("🚪 درخواست عضویت"), choice("join_mode", [["off","دستی"],["auto","خودکار"],["verify","با دکمه"]], R.i));
+  if(R.o){
+    const ch = X.ch || [];
+    out.push(h("📢 کانال‌ها"),
+      channelBox("logch", "کانال گزارش مدیریت", ch[0] ? "وصل ✅" : "وصل نیست", "اول ربات را ادمین کانال کنید."),
+      channelBox("forcech", "عضویت اجباری", ch[1] ? "فعال: " + ch[1] : "خاموش", "اول ربات را ادمین کانال کنید."));
+    const reset = btn(armed ? "⚠️ مطمئنی؟ دوباره بزن" : "♻️ بازنشانی همهٔ تنظیمات", () => {
+      if(!armed){ armed = true; draw(); return; } armed = false; send({c:core.c, s:{}, o:[["wipe"]]}); }, "red wide");
+    out.push(h("🧨 منطقهٔ خطر"), card(el("small", {textContent:"تنظیمات و کلمات ممنوع به حالت اول برمی‌گردد."}), reset));
+  }
+  out.push(h("📚 دستورهای داخل گروه"), card(el("small", {textContent:"تگ ادمین‌ها · تگ فعال‌ها · کپی تنظیمات · چسباندن تنظیمات · پاکسازی 100 · لغو (ریپلای) · راهنما · پنل ساده"})));
+  return out;
+}
+
+const PAGES = [["home","🏠","خانه",home],["locks","🔒","قفل‌ها",locksPage],["members","👥","اعضا",members],["content","📝","محتوا",content],["settings","⚙️","تنظیمات",settingsPage]];
+function saveBar(){
+  const n = count();
+  $("save").hidden = !core || !n;
+  $("save").textContent = "💾 ذخیره (" + FA(n) + " تغییر)";
+}
+function draw(){
+  if(!core){
+    $("title").textContent = "از داخل ربات باز کنید";
+    $("page").replaceChildren(card(el("div", {textContent:"در گروه بنویسید «تنظیمات گروه»؛ ربات دکمهٔ پنل را برایتان می‌فرستد."})));
+    saveBar(); return;
+  }
+  const pct = Math.round(LOCKS.filter(([k]) => now[k]).length / LOCKS.length * 100);
+  $("ring").style.setProperty("--p", pct); $("pct").textContent = FA(pct) + "٪";
+  $("title").textContent = core.t;
+  $("role").textContent = R.o ? "👑 مالک" : "🛡 ادمین";
+  $("nav").replaceChildren(...PAGES.map(([id, icon, label]) => el("button", {type:"button", "aria-selected":String(id === tab),
+    onclick:() => { tab = id; armed = false; buzz(); draw(); scrollTo(0,0); }}, el("span", {textContent:icon}), label)));
+  $("page").replaceChildren(...PAGES.find(p => p[0] === tab)[3]().filter(Boolean));
+  saveBar();
+}
+function send(payload){
+  const data = JSON.stringify(payload);
+  if(new TextEncoder().encode(data).length > 4096) return toast("تغییرها زیاد است؛ چندتا را حذف کنید و دو مرحله ذخیره کنید.");
+  post("web_app_data_send", {data});
+}
+$("save").onclick = () => send({c:core.c, s:changed(), o:ops});
+
+async function loadLists(){
+  const packed = core && param("z");
+  if(!packed || !window.DecompressionStream) return;
+  try{
+    const stream = new Blob([packed]).stream().pipeThrough(new DecompressionStream("deflate"));
+    X = JSON.parse(await new Response(stream).text());
+  }catch(e){ X = {}; }
+}
+loading = !!core;
+draw();
+post("web_app_ready");
+post("web_app_expand");
+post("web_app_set_header_color", {color:"#080e24"});
+post("web_app_set_background_color", {color:"#080e24"});
+loadLists().then(() => { loading = false; draw(); });
+</script>
+</body>
+</html>
